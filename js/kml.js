@@ -213,11 +213,16 @@ function reportLegend(layer) {
 
 // ---- Filter -----------------------------------------------------------
 
-// value: "ALL" or "<layer index>::<style key>"
-export function applyKmlFilter(layers, value) {
+// Style group id used by the legend filter.
+export function kmlGroupId(layer, group) {
+    return `${layer.index}::${group.key}`;
+}
+
+// shown: null = everything, otherwise a Set of kmlGroupId values.
+export function applyKmlFilter(layers, shown) {
     layers.forEach(layer => {
         layer.groups.forEach(group => {
-            const visible = value === "ALL" || value === `${layer.index}::${group.key}`;
+            const visible = shown === null || shown.has(kmlGroupId(layer, group));
             group.entities.forEach(entity => {
                 entity.show = layer.originalShow.get(entity) !== false && visible;
             });
