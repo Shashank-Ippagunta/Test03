@@ -8,8 +8,9 @@ export const state = {
     viewMode: DEFAULT_VIEW_MODE, // "3d" | "2d" | "all"  (what is shown on the map)
     legendMode: DEFAULT_VIEW_MODE === "2d" ? "kml" : "3d", // which legend is shown
     activeProject: null,         // project picked in "Navigate To"
-    selectedClass: "ALL",        // 3D category filter
-    selectedKmlGroup: "ALL",     // KML style filter ("<layer index>::<style key>")
+    // Legend filters: null = everything shown, otherwise a Set of what is shown.
+    classFilter: null,           // 3D: standard class names
+    kmlFilter: null,             // KML: "<layer index>::<style key>"
     selectedFeature: null,       // clicked 3D object
     selectedEntity: null         // clicked KML object
 };
