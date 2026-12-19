@@ -75,8 +75,8 @@ function makeStyle(adapter) {
     const style = new Cesium.Cesium3DTileStyle();
     style.show = {
         evaluate: feature =>
-            state.selectedClass === "ALL" ||
-            classOf(adapter, feature).name === state.selectedClass
+            state.classFilter === null ||
+            state.classFilter.has(classOf(adapter, feature).name)
     };
     style.color = {
         evaluateColor: (feature, result) => Cesium.Color.clone(
